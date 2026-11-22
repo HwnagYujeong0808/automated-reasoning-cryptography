@@ -57,6 +57,7 @@ docker run --rm -u "$USERMAP" -v "$PWD:/work" -w /work \
 # SAW 1.6 writes the tactic name `solveUnsafeAssumePGeq` into generated Rocq, but
 # its own library defines `solveUnsafeAssumePGEq` (capital EQ), so any file that
 # uses it fails to compile. Correct the spelling in the generated files.
+# Known upstream: https://github.com/GaloisInc/saw-script/issues/3527
 for f in outputs/rocq/ECB/Wrapper.v outputs/rocq/CBC/Wrapper.v outputs/rocq/CBC/AESAdapted.v; do
   [ -s "$f" ] || { echo "extraction wrote nothing: $f"; exit 1; }
   sed 's/solveUnsafeAssumePGeq/solveUnsafeAssumePGEq/g' "$f" > "$f.tmp" && mv "$f.tmp" "$f"

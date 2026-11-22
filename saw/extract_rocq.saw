@@ -14,7 +14,8 @@ print "Extracted examples/CBC/Wrapper.cry to outputs/rocq/CBC/Wrapper.v";
 // The adapted AES-128 is extracted on its own, not through the
 // CBC::AES128 instantiation module (examples/CBC/AES128.cry): the extractor
 // emits an instantiated parameter twice under the same name (a known issue),
-// which Rocq rejects ("encipher already exists"). The generic CBC wrapper
+// which Rocq rejects ("encipher already exists"). Reported upstream as part of
+// the qualified-naming problem: https://github.com/GaloisInc/saw-script/issues/3491. The generic CBC wrapper
 // takes the cipher as a parameter, so the Rocq proofs plug these in instead.
 write_rocq_cryptol_module "../examples/AESAdapted.cry" "../outputs/rocq/CBC/AESAdapted.v" [] [];
 print "Extracted examples/AESAdapted.cry to outputs/rocq/CBC/AESAdapted.v";

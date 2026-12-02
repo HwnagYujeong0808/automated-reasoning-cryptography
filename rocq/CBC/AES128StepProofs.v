@@ -361,9 +361,8 @@ Proof.
            (aes_block_recovery_from_sub_mix Hsub Hmix) m k iv pt).
 Qed.
 
-(** ------------------------------------------------------------------ *)
-(** Not proved yet: SubBytesInverts and MixColumnsInverts.               *)
-(** ------------------------------------------------------------------ *)
+(** SubBytesInverts and MixColumnsInverts are proved in AES128GF.v, which
+    also states the final AES-128 block recovery theorem. *)
 
 Print Assumptions add_round_key_involution.
 Print Assumptions shift_rows_inverts.
